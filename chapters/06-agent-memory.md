@@ -103,6 +103,12 @@ The retrieval primitive is therefore neither embedding similarity nor graph trav
 
 The benchmark numbers are why the approach broke through. MemPalace reports **96.6% Recall@5 on LongMemEval**, the longest-published context-recall benchmark for agent memory --- ahead of vector-only and graph-only approaches in the same evaluation. Community reception was equally striking: the project accumulated roughly **49,000 GitHub stars in its first three weeks**, by some margin the fastest-growing memory project of 2026. By the end of the launch month, an academic critique (arXiv 2604.21284, *"Spatial Metaphors for LLM Memory: A Critical Analysis of the MemPalace Architecture"*) was already in circulation --- itself a signal of how rapidly the project moved into the field's central conversation.
 
+### ClickHouse Loom
+
+[ClickHouse Loom](https://github.com/ClickHouse/loom) is an open-source (Apache-2.0) self-hosted context plane for coding agents that keeps shared team memory, a code index, document search, and decision records on one ClickHouse server exposed over Streamable HTTP MCP.
+
+Its distinguishing mechanism is code-linked staleness detection: when an agent stores a lesson that names a file, class, or function in an indexed repository, a background worker anchors that memory to the code symbol and marks it `moved`, `changed` (with the commit), or `missing` after later commits modify that code. Teams deploy it on ClickHouse (single-host Docker with embedded chDB Keeper or Kubernetes), while solo developers can run it locally without Docker via Loom Lite (`pip install clickhouse-loom-lite`, `LOOM_STORAGE=chdb`).
+
 ## Architectural Patterns
 
 As the field matures, several architectural patterns have emerged that appear across multiple frameworks:
